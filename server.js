@@ -174,6 +174,8 @@ function renderHome() {
     .replace(/{{FB_FEED}}/g, fb)
     .replace(/{{SHOP_URL}}/g, esc(SHOP_URL))
     .replace(/{{INSTAGRAM_URL}}/g, esc(INSTAGRAM_URL))
+    .replace(/{{FB_SAMEAS}}/g, FACEBOOK_URL ? `, "${esc(FACEBOOK_URL)}"` : '')
+    .replace(/{{FB_LINK}}/g, FACEBOOK_URL ? `<a href="${esc(FACEBOOK_URL)}" target="_blank" rel="noopener">Facebook</a>` : '')
     .replace(/{{SITE_URL}}/g, esc(SITE_URL))
     .replace(/{{YEAR}}/g, String(new Date().getFullYear()));
 }
@@ -213,7 +215,7 @@ app.get('/healthz', (req, res) => res.send('ok'));
 
 app.post('/api/tap', (req, res) => {
   const kind = clip(req.body && req.body.kind, 20);
-  if (['call', 'directions', 'order', 'instagram', 'email'].includes(kind)) bump('tap_' + kind);
+  if (['call', 'directions', 'order', 'instagram', 'facebook', 'email'].includes(kind)) bump('tap_' + kind);
   res.status(204).end();
 });
 
