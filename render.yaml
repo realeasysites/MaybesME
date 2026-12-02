@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: MaybesME
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "20"
+      - key: NOTIFY_EMAIL
+        value: maybesmaine@gmail.com
+      - key: SHOP_URL
+        value: https://maybesmaine.com
+      - key: ADMIN_PASSWORD
+        sync: false

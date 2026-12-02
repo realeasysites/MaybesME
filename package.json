@@ -1,0 +1,15 @@
+{
+  "name": "maybes-maine",
+  "version": "1.0.0",
+  "description": "Maybe's (Saco, ME) front site: shop picks that deep-link to their Floranext store, wedding inquiries, local makers and an owner dashboard. Built by Real Easy Sites.",
+  "main": "server.js",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": { "start": "node server.js" },
+  "dependencies": {
+    "better-sqlite3": "^11.10.0",
+    "express": "^4.21.2",
+    "multer": "^2.0.2",
+    "nodemailer": "^6.10.1"
+  }
+}
